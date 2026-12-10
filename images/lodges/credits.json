@@ -1,0 +1,35 @@
+[
+  {
+    "fichier": "images/lodges/tente-nuit.jpg",
+    "ce_quon_voit": "Une grande tente de toile éclairée de guirlandes, sous un ciel étoilé",
+    "titre": "File:Glamping (Unsplash).jpg",
+    "auteur": "Cindy Chen cindychenc",
+    "licence": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File%3AGlamping_%28Unsplash%29.jpg",
+    "verification": "Licence « CC0 » lue sur l'API de Wikimedia Commons le 11/12/2026",
+    "personnes_reconnaissables": "non",
+    "retouche": "aucune (redimensionnée)"
+  },
+  {
+    "fichier": "images/lodges/tente-interieur.jpg",
+    "ce_quon_voit": "L'intérieur d'une tente lodge : un lit, deux fauteuils et une terrasse en bois",
+    "titre": "File:With hurricanes causing substantial damage to the aging Flamingo lodge and cottages at Everglades National Park in Florida, they (8b6ff627-8a0b-4254-ba88-e182c447cae8).jpg",
+    "auteur": "NPS",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File%3AWith_hurricanes_causing_substantial_damage_to_the_aging_Flamingo_lodge_and_cottages_at_Everglades_National_Park_in_Florida%2C_they_%288b6ff627-8a0b-4254-ba88-e182c447cae8%29.jpg",
+    "verification": "Licence « Public domain » lue sur l'API de Wikimedia Commons le 11/12/2026",
+    "personnes_reconnaissables": "non",
+    "retouche": "aucune (redimensionnée)"
+  },
+  {
+    "fichier": "images/lodges/tentes-allee.jpg",
+    "ce_quon_voit": "Des tentes lodges sur terrasse de bois, à l'ombre des arbres, le long d'une allée",
+    "titre": "File:Airconditioned Luxury tents at 'Lion Safari Camp' resort in Gir Forest of Gujarat..JPG",
+    "auteur": "Rudolph.A.furtado",
+    "licence": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File%3AAirconditioned_Luxury_tents_at_%27Lion_Safari_Camp%27_resort_in_Gir_Forest_of_Gujarat..JPG",
+    "verification": "Licence « CC0 » lue sur l'API de Wikimedia Commons le 11/12/2026",
+    "personnes_reconnaissables": "non",
+    "retouche": "bande de gauche coupée (un promeneur au bord du cadre)"
+  }
+]

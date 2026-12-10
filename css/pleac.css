@@ -1,0 +1,329 @@
+/* Le Manoir de Pléac : habillage du gabarit livré (style.css et mobile.css, repris tels quels).
+   Couleurs prises au manoir : l'ardoise bleu-gris des toits et des tours, le gris-bleu nuit du plan d'eau et de l'orangerie,
+   l'or des lanternes et de l'ornement du flyer de l'orangerie, le lin des murs intérieurs, la pierre claire des façades.
+   Polices : Newsreader (titres) et Figtree (texte), SIL Open Font License 1.1, hébergées sur le site. */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 500 600; font-display: swap; src: url(../fonts/newsreader-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400 600; font-display: swap; src: url(../fonts/newsreader-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/figtree.woff2) format('woff2'); }
+
+:root {
+  --aubergine: #2B3F54;        /* l'ardoise des toits et des tours */
+  --aubergine-nuit: #1B2733;   /* le gris-bleu nuit de l'orangerie, pour le pied de page et les voiles des photos */
+  --abricot: #D2B068;          /* l'or des lanternes : les boutons */
+  --abricot-vif: #E7CE8E;      /* l'or éclairci, pour se lire sur les photos */
+  --mauve: #8795A3;            /* l'ardoise éclaircie */
+  --mauve-clair: #D6DCE2;
+  --lin: #F6F2EA;             /* le lin des murs intérieurs */
+  --lin-fonce: #ECE5D8;       /* la pierre claire des façades */
+  --blanc: #FFFDF9;
+  --encre: #1E2A36;
+  --texte: #46525E;
+  --creme: #CFC7B8;
+  --f-titre: "Newsreader", Georgia, serif;
+  --f-texte: "Figtree", system-ui, sans-serif;
+  --rayon: 18px;
+  --rayon-petit: 12px;
+  --ombre: 0 18px 50px rgba(27, 39, 51, .18);
+  --ombre-douce: 0 8px 24px rgba(27, 39, 51, .09);
+  --obt-accent: #2B3F54; --obt-accent-text: #fff; --obt-bg: #F6F2EA; --obt-text: #1E2A36; --obt-line: rgba(30, 42, 54, .14); --obt-radius: 14px; --obt-free: #F3EAD0;
+}
+
+/* Titres en Newsreader : demi-gras, italique pour la seconde moitié en or */
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.012em; }
+h1 em, h2 em, h3 em { font-weight: 500; }
+
+/* Les couleurs du gabarit écrites en dur, remplacées par l'ardoise et l'or du manoir */
+.section--nuit { color: #E6EAEE; }
+.bouton { color: var(--aubergine-nuit); font-weight: 700; }
+.bouton:hover { background: #E7CE8E; color: var(--aubergine-nuit); box-shadow: 0 10px 24px rgba(210, 176, 104, .35); }
+.bouton--ligne { color: var(--aubergine); }
+.bouton--ligne:hover { background: var(--aubergine); color: #fff; box-shadow: none; }
+.bouton--clair { color: #fff; }
+.bouton--clair:hover { background: #fff; color: var(--aubergine-nuit); }
+.entete.est-defile, .entete.est-plein { background: rgba(246, 242, 234, .95); box-shadow: 0 1px 0 rgba(30, 42, 54, .08); }
+.menu a::after { background: var(--aubergine); }
+.heros::after { background: linear-gradient(180deg, rgba(20, 30, 40, .58) 0%, rgba(20, 30, 40, .2) 30%, rgba(20, 30, 40, .3) 55%, rgba(20, 30, 40, .84) 100%); }
+.heros h1 { text-shadow: 0 2px 30px rgba(20, 30, 40, .5); }
+.heros h1 em, .bandeau h2 em, .demande__intro h1 em { color: var(--abricot-vif); }
+.bande-mots__icone { background: rgba(43, 63, 84, .09); color: var(--aubergine); }
+.bande-mots__carte li:hover .bande-mots__icone { background: var(--aubergine); color: #fff; }
+.bandeau::after { background: radial-gradient(ellipse at center, rgba(20, 30, 40, .74) 0%, rgba(20, 30, 40, .5) 60%, rgba(20, 30, 40, .4) 100%); }
+.bandeau h2 { text-shadow: 0 2px 30px rgba(20, 30, 40, .5); }
+dialog.fiche::backdrop { background: rgba(20, 30, 40, .74); }
+dialog.visionneuse::backdrop { background: rgba(12, 18, 24, .94); }
+.porte::after { background: linear-gradient(180deg, rgba(20, 30, 40, .12), rgba(20, 30, 40, .86)); }
+.porte__num { color: var(--abricot-vif); }
+.mosaique figcaption, .eventail figcaption { background: linear-gradient(transparent, rgba(20, 30, 40, .78)); }
+.chambre::after, .case::after, .dormir a::after { background: linear-gradient(transparent 40%, rgba(20, 30, 40, .86)); }
+.liste-fine li { border-bottom-color: rgba(30, 42, 54, .12); }
+.demande::after { background: linear-gradient(100deg, rgba(20, 30, 40, .9) 0%, rgba(20, 30, 40, .62) 45%, rgba(20, 30, 40, .26) 100%); }
+.pied { color: #D3D9DF; }
+.pied h3 { color: var(--abricot-vif); }
+.pied a:hover { color: var(--abricot-vif); }
+.carte-avis .etoiles, .citations .etoiles { color: #B98F3C; }
+.note__chiffre { color: var(--aubergine); }
+.carrousel__fleche { color: var(--aubergine); }
+.carrousel__fleche:hover { background: var(--aubergine); color: #fff; }
+.carrousel__points button[aria-current="true"] { background: var(--aubergine); }
+.diapo figcaption { color: var(--encre); }
+.dehors h2 em, .dehors .sur-titre { color: var(--abricot-vif); }
+.pastilles--claires li { color: var(--aubergine); }
+
+/* Le logo : l'ornement du manoir et le nom, en clair sur la photo, en ardoise une fois l'en-tête plein */
+.entete__logo { width: auto; text-decoration: none; }
+.marque { display: flex; align-items: center; gap: 11px; font: 600 23px/1 var(--f-titre); color: #fff; white-space: nowrap; letter-spacing: -.01em; }
+.marque img { width: 46px; height: 46px; flex: none; object-fit: contain; }
+.marque small { display: block; font: 600 10.5px/1 var(--f-texte); letter-spacing: .16em; text-transform: uppercase; opacity: .85; margin-top: 5px; }
+.marque.logo-fonce { color: var(--encre); }
+.entete__logo .marque.logo-fonce { position: absolute; inset: 0; }
+.entete__tel { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; text-decoration: none; color: #fff; flex: none; transition: color .3s; }
+.entete__tel svg { width: 18px; height: 18px; }
+.entete.est-defile .entete__tel, .entete.est-plein .entete__tel { color: var(--encre); }
+.marque--pied { color: #fff; }
+.pied__accroche { margin-top: 18px; }
+.menu a { white-space: nowrap; }
+
+/* Écran d'entrée : la photo des deux tours et le logo du manoir, partis seuls au bout de 2 secondes */
+.entree { position: fixed; inset: 0; z-index: 300; background: var(--aubergine-nuit); transition: opacity .8s ease, visibility .8s; }
+.entree__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; filter: brightness(.78); }
+.entree__logo { position: absolute; left: 50%; top: 8vh; width: min(230px, 46vw); translate: -50% 0; filter: drop-shadow(0 12px 34px rgba(0, 0, 0, .45)); }
+.entree.est-partie { opacity: 0; visibility: hidden; }
+
+/* L'ouverture : le héros posé dans un cadre aux coins arrondis, la note Google en pastille blanche en haut à droite */
+.heros--carte { margin: 10px 10px 0; border-radius: 26px; min-height: calc(100svh - 10px); }
+.heros--carte .heros__photo.diaporama img { animation: none; transform: none; }
+.heros--carte .heros__contenu { position: relative; }
+.heros--carte .note-heros { position: absolute; right: 0; top: -6px; margin: 0; padding: 14px 20px 14px 16px; border-radius: 999px;
+  background: rgba(255, 253, 249, .95); color: var(--encre); text-shadow: none; box-shadow: 0 14px 40px rgba(0, 0, 0, .25); gap: 12px; }
+.heros--carte .note-heros strong { font: 600 30px/1 var(--f-titre); color: var(--aubergine); }
+.heros--carte .note-heros .etoiles { color: #B98F3C; font-size: 15px; letter-spacing: 2px; }
+.heros--carte .note-heros span:last-child { font-size: 13px; line-height: 1.3; max-width: 150px; opacity: 1; }
+.heros__lieu::before { background: var(--abricot-vif); }
+.heros--carte h1 { max-width: 1040px; font-size: clamp(38px, 4.5vw, 68px); }
+.heros--carte .heros__sous { max-width: 700px; }
+.heros--carte { padding-top: calc(var(--entete) + 56px); }
+.heros--court .note-heros .etoiles { color: var(--abricot-vif); }
+
+/* Les portes de « Découvrez le manoir » */
+.porte__detail { color: rgba(255, 255, 255, .92); font-size: 15px; margin: -6px 0 14px; }
+
+/* Les pièces d'un logement et les autres espaces */
+.chambres--quatre { grid-template-columns: repeat(4, 1fr); }
+.chambres--trois { grid-template-columns: repeat(3, 1fr); }
+.plan__blocs--trois { grid-template-columns: repeat(3, 1fr); }
+.plan__blocs--deux { grid-template-columns: repeat(2, 1fr); }
+.plan > .plan__blocs--deux:only-child { grid-column: 1 / -1; max-width: 900px; width: 100%; }
+.plan > .plan__blocs--trois:only-child { grid-column: 1 / -1; width: 100%; }
+.chambres--cinq { grid-template-columns: repeat(6, 1fr); }
+.chambres--cinq .chambre { grid-column: span 2; }
+.chambres--cinq .chambre:nth-child(4) { grid-column: 2 / span 2; }
+.chambres--cinq .chambre:nth-child(5) { grid-column: 4 / span 2; }
+
+/* Le plan du domaine : la photo aérienne en couleurs naturelles */
+.plan__carte { aspect-ratio: 1892 / 1072; }
+.plan__carte img { filter: none; }
+.plan__carte::after { background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(20, 30, 40, .28) 100%); }
+.point { background: var(--abricot); color: var(--aubergine-nuit); }
+.point.est-allume { background: var(--aubergine); color: #fff; }
+
+/* Les avis de l'accueil : deux notes et trois citations, sans défilement */
+.avis-simple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.avis-simple .carte-avis { width: auto; }
+.notes { margin-bottom: 30px; }
+
+/* Les portes : la ligne des chambres d'hôtes sous les quatre portes */
+.portes-suite { text-align: center; margin: 30px 0 0; font-size: 17px; }
+.portes-suite a { color: var(--aubergine); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Le domaine sur l'accueil : le carrousel du gabarit, puis quatre icônes */
+.domaine-icones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; padding: 0; margin: 34px 0 0; }
+.domaine-icone { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: var(--blanc); border-radius: var(--rayon-petit); padding: 26px 14px; box-shadow: var(--ombre-douce); }
+.domaine-icone span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: rgba(43, 63, 84, .09); color: var(--aubergine); }
+.domaine-icone svg { width: 30px; height: 30px; }
+.domaine-icone strong { font: 600 20px/1.2 var(--f-titre); color: var(--encre); }
+
+/* Le parc : le bandeau photo du gabarit, ses pastilles sur la photo */
+#le-parc .dehors__texte p { font-size: clamp(18px, 1.7vw, 21px); margin-bottom: 6px; }
+
+/* « Compris dans le séjour » : de petits blocs sur deux lignes, trois par ligne en grand écran */
+#compris { margin: clamp(56px, 7vw, 96px) 0 0; }
+#compris .sur-titre { margin-bottom: 0; }
+.services--compris { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+.services--compris li { flex-direction: row; justify-content: flex-start; text-align: left; padding: 18px 20px; gap: 14px; font-size: 15px; line-height: 1.3; }
+.services--compris svg { width: 30px; height: 30px; flex: none; stroke: var(--aubergine); }
+
+/* L'orangerie au milieu de l'accueil */
+.encart--fete { grid-template-columns: 1.1fr 1fr; }
+.encart--fete .encart__photo { position: relative; min-height: 380px; }
+.encart--fete .encart__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.encart--fete .encart__texte { position: relative; }
+.encart__ruban { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: rgba(43, 63, 84, .08); color: var(--aubergine); font: 700 12px/1 var(--f-texte); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
+.encart__ruban svg { width: 18px; height: 18px; }
+.encart--fete ul { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+.encart--fete li { padding-left: 26px; position: relative; }
+.encart--fete li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 2px; background: var(--abricot); }
+
+/* La photo verticale des hôtes */
+.video-verticale img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Les chiffres d'une page de réception ou de séminaire */
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.chiffres li { background: var(--blanc); border-radius: var(--rayon-petit); padding: 26px 22px; box-shadow: var(--ombre-douce); }
+.chiffres strong { display: block; font: 600 clamp(38px, 4vw, 54px)/1 var(--f-titre); color: var(--aubergine); margin-bottom: 8px; }
+.chiffres span { font-size: 15px; line-height: 1.35; color: var(--texte); }
+.occasions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.occasions li { background: var(--blanc); border-radius: var(--rayon-petit); padding: 26px 22px; box-shadow: var(--ombre-douce); }
+.occasions strong { display: block; font: 600 24px/1.15 var(--f-titre); color: var(--encre); margin-bottom: 8px; }
+.occasions svg { width: 30px; height: 30px; stroke: var(--aubergine); fill: none; stroke-width: 1.5; margin-bottom: 14px; }
+.vide-sur-vide { margin: 0; }
+
+/* « Autour de Combourg » : des tuiles */
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.tuile { position: relative; margin: 0; border-radius: var(--rayon); overflow: hidden; aspect-ratio: 4 / 3; isolation: isolate; color: #fff; }
+.tuile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1s; }
+.tuile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 45%, rgba(20, 30, 40, .84)); }
+.tuile:hover img { transform: scale(1.05); }
+.tuile--sans-photo { background: var(--lin); color: var(--encre); display: flex; align-items: flex-end; }
+.tuile--sans-photo::after { display: none; }
+.tuile--sans-photo span { background: var(--blanc); }
+.tuile figcaption { position: absolute; left: 20px; right: 20px; bottom: 18px; }
+.tuile strong { display: block; font: 600 26px/1.1 var(--f-titre); }
+.tuile span { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 253, 249, .93); color: var(--encre); font-size: 13px; font-weight: 700; }
+
+/* Les questions fréquentes en accordéon */
+.questions { align-items: start; }
+.questions__liste details { background: var(--blanc); border-radius: var(--rayon-petit); box-shadow: var(--ombre-douce); margin-bottom: 12px; }
+.questions__liste summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; font: 600 20px/1.25 var(--f-titre); color: var(--encre); }
+.questions__liste summary::-webkit-details-marker { display: none; }
+.questions__liste summary svg { width: 22px; height: 22px; flex: none; color: var(--aubergine); transition: transform .3s; }
+.questions__liste details[open] summary svg { transform: rotate(180deg); }
+.questions__liste details p { padding: 0 22px 20px; margin: 0; }
+.boutons--centre { justify-content: center; }
+
+/* Le formulaire des questions */
+.formulaire__aide { color: var(--texte); font-size: 15px; }
+.champ--large { grid-column: 1 / -1; }
+.acces { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.acces strong { color: var(--encre); font-weight: 700; }
+
+/* Barre d'appel sur téléphone */
+.barre-appel { display: none; }
+@media (max-width: 1300px) { .entete__tel span { display: none; } }
+@media (max-width: 1080px) and (min-width: 768px) {
+  .chambres--quatre { grid-template-columns: repeat(2, 1fr); }
+  .chambres--trois { grid-template-columns: repeat(2, 1fr); }
+  .chambres--cinq { grid-template-columns: repeat(2, 1fr); }
+  .chambres--cinq .chambre, .chambres--cinq .chambre:nth-child(4), .chambres--cinq .chambre:nth-child(5) { grid-column: auto; }
+  .services--compris { grid-template-columns: repeat(2, 1fr); }
+  .tuiles { grid-template-columns: repeat(2, 1fr); }
+  .chiffres { grid-template-columns: repeat(2, 1fr); }
+  .avis-simple { grid-template-columns: 1fr; }
+  .domaine-icones { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  body { padding-bottom: 64px; }
+  .entete__tel { display: none; }
+  .marque { font-size: 19px; }
+  .marque img { width: 40px; height: 40px; }
+  .heros--carte { margin: 0; border-radius: 0 0 22px 22px; min-height: 100svh; }
+  .heros--carte .note-heros { position: static; align-self: flex-start; margin-bottom: 16px; padding: 10px 16px 10px 12px; }
+  .heros--carte .note-heros strong { font-size: 24px; }
+  .heros--carte .heros__contenu { display: flex; flex-direction: column; }
+  .chambres--quatre, .chambres--trois { grid-template-columns: 1fr 1fr; }
+  .plan__blocs--trois, .plan__blocs--deux { grid-template-columns: 1fr; }
+  .chambres--cinq { grid-template-columns: 1fr 1fr; }
+  .chambres--cinq .chambre, .chambres--cinq .chambre:nth-child(4), .chambres--cinq .chambre:nth-child(5) { grid-column: auto; }
+  .services--compris { grid-template-columns: 1fr 1fr; }
+  .services--compris li { padding: 14px; font-size: 14px; gap: 10px; }
+  .services--compris svg { width: 24px; height: 24px; }
+  .encart--fete { grid-template-columns: 1fr; }
+  .encart--fete .encart__photo { min-height: 240px; }
+  .tuiles { grid-template-columns: 1fr; }
+  .occasions { grid-template-columns: 1fr; }
+  .chiffres { grid-template-columns: 1fr 1fr; }
+  .avis-simple { grid-template-columns: 1fr; }
+  .domaine-icones { grid-template-columns: 1fr 1fr; }
+  .domaine-icone { padding: 20px 10px; }
+  .domaine-icone strong { font-size: 18px; }
+  .barre-appel { display: grid; grid-template-columns: 1fr 1fr; position: fixed; inset: auto 0 0; z-index: 150; background: var(--blanc); box-shadow: 0 -8px 24px -12px rgba(20, 30, 40, .4); }
+  .barre-appel a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 18px 10px; font-weight: 700; text-decoration: none; color: var(--encre); }
+  .barre-appel svg { width: 18px; height: 18px; }
+  .barre-appel__resa { background: var(--abricot); color: var(--aubergine-nuit) !important; }
+  .heros--court .boutons { flex-direction: column; align-items: stretch; width: 100%; max-width: 360px; margin-inline: auto; }
+  .heros--court .boutons .bouton { justify-content: center; white-space: normal; text-align: center; }
+}
+.insec { white-space: nowrap; }
+.heros--court::after { background: linear-gradient(rgba(20,30,40,.62) 0%, rgba(20,30,40,.4) 32%, rgba(20,30,40,.52) 60%, rgba(20,30,40,.86) 100%); }
+.heros--court .heros__contenu p { text-shadow: 0 1px 14px rgba(15,24,33,.55); }
+@media (max-width: 480px) {
+  .entete .marque small { letter-spacing: .1em; font-size: 10px; }
+  .heros__lieu { line-height: 1.7; }
+}
+.entete__burger { margin-left: auto; }
+
+/* ===== V2 du 11/12/2026 : événementiel en premier, deux menus, lodges, emplacements de photos ===== */
+.menu { gap: 22px; }
+.pied__haut { grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; gap: 32px; }
+.heros__appel { margin: 22px 0 0; font-size: 15px; color: rgba(255, 255, 255, .9); }
+.heros__appel a { color: var(--abricot-vif); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.porte--premiere { flex: 1.35; }
+
+/* L'événementiel de l'accueil : chiffres en deux colonnes, accès directs aux trois pages */
+.split .chiffres { grid-template-columns: repeat(2, 1fr); margin-bottom: 22px; }
+.split .chiffres li { padding: 18px 16px; }
+.split .chiffres strong { font-size: clamp(30px, 3vw, 40px); }
+.acces-direct { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 8px; }
+.acces-direct a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: var(--rayon-petit); background: var(--blanc); box-shadow: var(--ombre-douce); text-decoration: none; color: var(--encre); transition: transform .3s, box-shadow .3s; }
+.acces-direct a:hover, .acces-direct a:focus-visible { transform: translateX(4px); box-shadow: var(--ombre); }
+.acces-direct svg { width: 30px; height: 30px; flex: none; stroke: var(--aubergine); fill: none; stroke-width: 1.5; }
+.acces-direct strong { display: block; font-size: 17px; }
+.acces-direct small { display: block; font-size: 13.5px; color: var(--texte); margin-top: 2px; }
+
+/* Les emplacements de photos qui manquent encore : un gris, avec le message de la photo à venir */
+.photo-grise { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; aspect-ratio: 4 / 3; min-height: 190px; padding: 22px;
+  border-radius: var(--rayon-petit); border: 2px dashed #9AA4AE; background: repeating-linear-gradient(135deg, #DDE0E4 0 16px, #D3D7DC 16px 32px); color: #4E5A66; }
+.photo-grise svg { width: 36px; height: 36px; stroke: #5B6773; fill: none; stroke-width: 1.5; }
+.photo-grise strong { display: block; font: 600 19px/1.25 var(--f-titre); color: #38444F; }
+.photo-grise small { display: block; margin-top: 6px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.emplacements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.configs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.configs li { background: var(--blanc); border-radius: var(--rayon-petit); padding: 12px 12px 20px; box-shadow: var(--ombre-douce); }
+.configs .photo-grise { min-height: 150px; margin-bottom: 16px; }
+.configs strong { display: block; font: 600 21px/1.2 var(--f-titre); color: var(--encre); padding: 0 6px; }
+.configs span { display: block; padding: 6px 6px 0; font-size: 14px; color: var(--texte); }
+.ambiance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.ambiance figure { margin: 0; position: relative; border-radius: var(--rayon-petit); overflow: hidden; aspect-ratio: 4 / 3; }
+.ambiance figure img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.ambiance figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; color: #fff; font: 500 italic 19px/1 var(--f-titre); background: linear-gradient(transparent, rgba(20, 30, 40, .78)); }
+
+/* Le week-end de mariage en quatre temps */
+.etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; counter-reset: etape; }
+.etapes li { position: relative; background: var(--blanc); border-radius: var(--rayon-petit); padding: 28px 22px 24px; box-shadow: var(--ombre-douce); counter-increment: etape; }
+.etapes li::before { content: counter(etape, decimal-leading-zero); position: absolute; top: 18px; right: 20px; font: 500 italic 22px/1 var(--f-titre); color: var(--abricot); }
+.etapes__icone { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(43, 63, 84, .09); color: var(--aubergine); margin-bottom: 16px; }
+.etapes__icone svg { width: 28px; height: 28px; }
+.etapes strong { display: block; font: 600 22px/1.2 var(--f-titre); color: var(--encre); margin-bottom: 8px; }
+.etapes span:last-child { font-size: 15px; line-height: 1.45; color: var(--texte); }
+
+/* Les lodges : le projet et la photo d'illustration */
+.etiquette-projet { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: 0 0 26px; padding: 12px 20px; border-radius: 999px; background: rgba(210, 176, 104, .22); color: var(--aubergine); font-weight: 700; font-size: 15px; }
+.etiquette-projet svg { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.mosaique--trois { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 330px; }
+.mosaique--trois figure:nth-child(n) { grid-column: auto; grid-row: auto; }
+.mosaique img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.avertissement-photo { display: flex; align-items: flex-start; gap: 14px; margin: 26px auto 0; max-width: 820px; padding: 16px 20px; border-radius: var(--rayon-petit); background: var(--blanc); border-left: 4px solid var(--abricot); box-shadow: var(--ombre-douce); font-size: 15px; line-height: 1.5; }
+.avertissement-photo svg { width: 26px; height: 26px; flex: none; stroke: var(--aubergine); fill: none; stroke-width: 1.5; margin-top: 2px; }
+
+@media (max-width: 1100px) {
+  .pied__haut { grid-template-columns: 1fr 1fr; }
+  .configs, .etapes, .ambiance { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .emplacements, .mosaique--trois { grid-template-columns: 1fr; }
+  .mosaique--trois { grid-auto-rows: 240px; }
+  .configs, .etapes, .ambiance { grid-template-columns: 1fr; }
+  .pied__haut { grid-template-columns: 1fr; }
+  .split .chiffres { grid-template-columns: 1fr 1fr; }
+  .etiquette-projet { border-radius: var(--rayon-petit); }
+  .porte--premiere { flex: auto; }
+}
