@@ -86,18 +86,15 @@ dialog.visionneuse::backdrop { background: rgba(12, 18, 24, .94); }
 /* Écran d'entrée : la photo des deux tours et le logo du manoir, partis seuls au bout de 2 secondes */
 .entree { position: fixed; inset: 0; z-index: 300; background: var(--aubergine-nuit); transition: opacity .8s ease, visibility .8s; }
 .entree__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; filter: brightness(.78); }
-.entree__logo { position: absolute; left: 50%; top: 8vh; width: min(230px, 46vw); translate: -50% 0; filter: drop-shadow(0 12px 34px rgba(0, 0, 0, .45)); }
+.entree__logo { position: absolute; left: 50%; top: 50%; width: min(240px, 50vw); translate: -50% -50%; filter: drop-shadow(0 12px 34px rgba(0, 0, 0, .45)); }
 .entree.est-partie { opacity: 0; visibility: hidden; }
 
-/* L'ouverture : le héros posé dans un cadre aux coins arrondis, la note Google en pastille blanche en haut à droite */
+/* L'ouverture : le héros posé dans un cadre aux coins arrondis ; la note Google juste au-dessus du lieu, comme aux Chabriers (retour de Tom du 11/12) */
 .heros--carte { margin: 10px 10px 0; border-radius: 26px; min-height: calc(100svh - 10px); }
 .heros--carte .heros__photo.diaporama img { animation: none; transform: none; }
 .heros--carte .heros__contenu { position: relative; }
-.heros--carte .note-heros { position: absolute; right: 0; top: -6px; margin: 0; padding: 14px 20px 14px 16px; border-radius: 999px;
-  background: rgba(255, 253, 249, .95); color: var(--encre); text-shadow: none; box-shadow: 0 14px 40px rgba(0, 0, 0, .25); gap: 12px; }
-.heros--carte .note-heros strong { font: 600 30px/1 var(--f-titre); color: var(--aubergine); }
-.heros--carte .note-heros .etoiles { color: #B98F3C; font-size: 15px; letter-spacing: 2px; }
-.heros--carte .note-heros span:last-child { font-size: 13px; line-height: 1.3; max-width: 150px; opacity: 1; }
+.heros--carte .note-heros { margin-bottom: 18px; }
+.heros--carte .note-heros .etoiles { color: var(--abricot-vif); }
 .heros__lieu::before { background: var(--abricot-vif); }
 .heros--carte h1 { max-width: 1040px; font-size: clamp(38px, 4.5vw, 68px); }
 .heros--carte .heros__sous { max-width: 700px; }
@@ -226,8 +223,7 @@ dialog.visionneuse::backdrop { background: rgba(12, 18, 24, .94); }
   .marque { font-size: 19px; }
   .marque img { width: 40px; height: 40px; }
   .heros--carte { margin: 0; border-radius: 0 0 22px 22px; min-height: 100svh; }
-  .heros--carte .note-heros { position: static; align-self: flex-start; margin-bottom: 16px; padding: 10px 16px 10px 12px; }
-  .heros--carte .note-heros strong { font-size: 24px; }
+  .heros--carte .note-heros { align-self: flex-start; margin-bottom: 14px; }
   .heros--carte .heros__contenu { display: flex; flex-direction: column; }
   .chambres--quatre, .chambres--trois { grid-template-columns: 1fr 1fr; }
   .plan__blocs--trois, .plan__blocs--deux { grid-template-columns: 1fr; }
@@ -327,3 +323,35 @@ dialog.visionneuse::backdrop { background: rgba(12, 18, 24, .94); }
   .etiquette-projet { border-radius: var(--rayon-petit); }
   .porte--premiere { flex: auto; }
 }
+
+/* Retours de Tom du 11/12/2026 (après-midi) -------------------------------------------------------------------------- */
+/* des sections 30 % moins hautes sur tout le site */
+.section { padding: clamp(50px, 7vw, 98px) 0; }
+/* le texte du héros d'accueil un peu plus bas */
+.heros--carte .heros__contenu--avec-bande { padding-bottom: clamp(112px, 15vh, 156px); }
+/* le titre d'un menu déroulant n'est pas une page : il ouvre le sous-menu */
+.menu__gites > a[role="button"] { cursor: pointer; }
+.menu a.est-actif::after { transform: scaleX(1); }
+/* les carrousels avec des photos à venir */
+.diapo--grise .photo-grise { width: 100%; height: 100%; aspect-ratio: auto; min-height: 0; border-radius: 0; }
+.diapo--grise figcaption { z-index: 1; }
+/* le mariage lieu par lieu, sans avis : un texte sous le titre */
+.etape__texte { color: #DCE3EA; font-size: 17px; line-height: 1.55; margin: 0; }
+.etape__photo .photo-grise { height: 100%; aspect-ratio: auto; min-height: 0; border-radius: 0; }
+#jour-j .tete-section .chapeau { color: #DCE3EA; }
+/* le contact : les deux adresses */
+.contact-mails { margin: 14px 0 0; font-size: 15px; line-height: 1.6; }
+.contact-mails a { color: inherit; font-weight: 600; }
+/* les portes sans lien (« Pratiquer ici ») */
+div.porte { cursor: default; }
+
+/* La version anglaise : le drapeau dans l'en-tête, comme aux Chabriers */
+.bascule-langue { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 10px; margin-left: 14px; margin-right: 4px; border-radius: 999px; font: 600 12px/1 var(--f-texte); letter-spacing: .08em; color: inherit; text-decoration: none; transition: background-color .2s; }
+.bascule-langue:hover, .bascule-langue:focus-visible { background: rgba(43,63,84,.08); }
+.bascule-langue__drapeau { display: block; width: 24px; height: 24px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.bascule-langue__drapeau svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 1100px) {
+  .bascule-langue { margin-left: auto; margin-right: 8px; }
+  .entete.menu-ouvert .bascule-langue { color: #fff; }
+}
+@media (max-width: 767px) { .bascule-langue__texte { display: none; } }

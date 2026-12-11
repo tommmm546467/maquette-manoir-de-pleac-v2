@@ -173,4 +173,14 @@
     if (/\/quote$/.test(u.pathname)) return repondre(devis(u.searchParams));
     return Promise.resolve(new Response("{}", { status: 404 }));
   };
+
+  // Retour de Tom du 11/12/2026 : le panneau sert à réserver un hébergement (les événements passent par le contact).
+  // Le titre « Réserver » du panneau devient « Réservez votre hébergement » ; à la mise en ligne, un réglage de l'application le remplacera.
+  var TITRES = { fr: ["Réserver", "Réservez votre hébergement"], en: ["Book", "Book your stay"] };
+  var langue = (document.documentElement.getAttribute("lang") || "fr").slice(0, 2);
+  var titre = TITRES[langue] || TITRES.fr;
+  new MutationObserver(function () {
+    var h = document.querySelector(".obt-bk-head h2");
+    if (h && h.textContent === titre[0]) h.textContent = titre[1];
+  }).observe(document.documentElement, { childList: true, subtree: true });
 })();
